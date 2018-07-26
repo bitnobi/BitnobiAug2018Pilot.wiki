@@ -23,5 +23,6 @@ Type the following commands will remove the bitnobi container and image:
 docker rm bitnobi
 docker rmi bitnobi
 ```
-
+If you are getting permission errors trying to run docker on linux, please have a look at:
+https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
 
