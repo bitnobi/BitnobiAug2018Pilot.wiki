@@ -1,1 +1,1 @@
-Welcome to the BitnobiAug2018Pilot wiki!
+Welcome to the Bitnobi Aug2018 Pilot wiki!
