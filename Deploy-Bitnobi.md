@@ -4,28 +4,24 @@
 2. [Deploy Bitnobi](#deploy-bitnobi)
 
 # Hardware Requirements
+* assumes light evaluation use by a few users.
+* 2 CPU cores, 8GB RAM, 80GB disk space. Can be a VM.
+* static IP address.
 
 # Software Prerequisites
-* docker must be installed on your target server
-
 * Ubuntu 18.04 preferred.
 * Windows 10 Pro or Enterprise. Docker will not run on Windows 10 Home, so in this case use Ubuntu running in a VirtualBox.
 * Bitnobi is distributed as a docker image and so docker community edition must be installed on your target server. Docker installation instructions can be found at https://www.docker.com/get-docker .
 
 
 # Deploy Bitnobi
-If you have a previously installed Bitnobi container and image you need to either remove it or rename it prior to installing a new one.
+If you have a previously installed Bitnobi container and image you need to either remove it prior to installing a new one.
+The docker command `docker ps -a` will list what containers are present and `docker images` will list the images loaded on the server.
 
-To remove a previous Bitnobi container and image type the following in your command console:
+Type the following commands will remove the bitnobi container and image:
 ```
 docker rm bitnobi
-docker rmi bitnobi819/bitnobi
+docker rmi bitnobi
 ```
 
-To rename a previous Bitnobi container and image type the following in your command console:
-```
-docker rename bitnobi bitnobiV1
-docker tag bitnobi819/bitnobi bitnobV1Img
-docker rmi bitnobi819/bitnobi
-```
 
