@@ -7,12 +7,13 @@
 * assumes light evaluation use by a few users.
 * 2 CPU cores, 8GB RAM, 80GB disk space. Can be a VM.
 * static IP address.
+* port 8000 and 8888 must be opened (e.g. via `iptables`). Bitnobi UI uses these ports.
 
 # Software Prerequisites
 * Ubuntu 18.04 preferred.
 * Windows 10 Pro or Enterprise. Docker will not run on Windows 10 Home, so in this case use Ubuntu running in a VirtualBox.
-* Bitnobi is distributed as a docker image and so docker community edition must be installed on your target server. Docker installation instructions can be found at https://www.docker.com/get-docker .
-
+* Docker CE. Bitnobi is distributed as a docker image and so docker community edition must be installed on your target server. Docker installation instructions can be found at https://www.docker.com/get-docker .
+* make sure no other server processes are using ports 8000 and 8888. If Jupyter notebook is installed on your server, it will likely use port 8888. Please either halt it or reconfigure it to use some other port.
 
 # Deploy Bitnobi
 Log into the server and open a terminal window for the following steps. 
@@ -51,7 +52,7 @@ Now we need to start the Bitnobi processes in the container. Enter the following
 ```
 ./startScript.sh
 ```
-this will start several processes and should generate the output similar to:
+this will start several processes and should generate output similar to:
 ```
 ┌────────────────┬────┬──────┬─────┬────────┬─────────┬────────┬───────┬───────────┬──────┬──────────┐
 │ App name       │ id │ mode │ pid │ status │ restart │ uptime │ cpu   │ mem       │ user │ watching │
@@ -63,6 +64,18 @@ this will start several processes and should generate the output similar to:
 └────────────────┴────┴──────┴─────┴────────┴─────────┴────────┴───────┴───────────┴──────┴──────────┘
  Use `pm2 show <id|name>` to get more details about an app
 ```
+Now press the key sequence `ctrl-p ctrl-q` to detach the container and return to the host shell.
+You can now run the `docker ps -a` command to verify that the container is still running, and it should return something like:
+```
+$ docker ps -a
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                    PORTS                                            NAMES
+fd816960b403        bitnobi             "/bin/bash"         4 minutes ago       Up 4 minutes              0.0.0.0:8000->8000/tcp, 0.0.0.0:8888->8888/tcp   bitnobi
+e3c8952f0236        hello-world         "/hello"            18 hours ago        Exited (0) 18 hours ago                                                    infallible_wiles
+```
+
+Now open a browser and navigate to `https://<server name>:8000`. This should open the Bitnobi main page.
+
+The first user to sign up to Bitnobi will become the `admin` user. Please sign up now and define a username and password for the admin user.
 
 
 
