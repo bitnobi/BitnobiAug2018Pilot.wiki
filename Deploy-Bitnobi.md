@@ -18,6 +18,7 @@
 # Deploy Bitnobi
 Log into the server and open a terminal window for the following steps. 
 
+### 1. Remove Old Bitnobi Deployment
 If you have a previously installed Bitnobi container and image you need to either remove it prior to installing a new one.
 The docker command `docker ps -a` will list which containers are present and `docker images` will list the images loaded on the server.
 
@@ -30,14 +31,17 @@ docker rm bitnobi
 docker rmi bitnobi
 ```
 
+### 2. Obtain a Bitnobi Docker Image
 **TBD:** obtain a copy of the Bitnobi docker image and load it on your server
 
+### 3. Create Bitnobi Backup Directory
 Create a directory for holding Bitnobi backup files. For example:
 ```
 cd ~
 mkdir bitnobiBackup
 ```
 
+### 4. Create and Run a Bitnobi Container
 The following command will create a new container from the bitnobi docker image and run it:
 ```
 docker run -it \
@@ -56,6 +60,7 @@ bitnobi /bin/bash
 
 Once you have executed the `docker run` command, your terminal will attach to a `bash` shell running in your new container. Any commands that you type now will be executed in the container.
 
+### 5. Start Bitnobi Processes
 Now we need to start the Bitnobi processes in the container. Enter the following commands:
 ```
 cd /home/Bitnobi-V1
@@ -82,8 +87,10 @@ fd816960b403        bitnobi             "/bin/bash"         4 minutes ago       
 e3c8952f0236        hello-world         "/hello"            18 hours ago        Exited (0) 18 hours ago                                                    infallible_wiles
 ```
 
+### 6. Open Bitnobi UI
 Now open a Chrome browser and navigate to `https://<server name>:8000`. This should open the Bitnobi main page.
 
+### 7. Create Admin User
 The first user to sign up to Bitnobi will become the `admin` user. Please sign up now and define a username and password for the admin user.
 
 
