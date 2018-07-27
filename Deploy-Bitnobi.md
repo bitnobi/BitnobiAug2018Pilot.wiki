@@ -50,8 +50,9 @@ bitnobi /bin/bash
 
 Once you have executed the `docker run` command, your terminal will attach to a `bash` shell running in your new container. Any commands that you type now will be executed in the container.
 
-Now we need to start the Bitnobi processes in the container. Enter the following command:
+Now we need to start the Bitnobi processes in the container. Enter the following commands:
 ```
+cd /home/Bitnobi-V1
 ./startScript.sh
 ```
 this will start several processes and should generate output similar to:
