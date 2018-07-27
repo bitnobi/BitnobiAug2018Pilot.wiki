@@ -19,7 +19,7 @@
 Log into the server and open a terminal window for the following steps. 
 
 If you have a previously installed Bitnobi container and image you need to either remove it prior to installing a new one.
-The docker command `docker ps -a` will list what containers are present and `docker images` will list the images loaded on the server.
+The docker command `docker ps -a` will list which containers are present and `docker images` will list the images loaded on the server.
 
 If you are getting permission errors trying to run docker on linux, please have a look at:
 https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
