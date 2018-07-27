@@ -5,7 +5,7 @@
 
 # Hardware Requirements
 * assumes light evaluation use by a few users.
-* 2 CPU cores, 8GB RAM, 80GB disk space. Can be a VM.
+* minimum of 2 CPU cores, 8GB RAM, 80GB disk space. Can be a VM.
 * static IP address.
 * port 8000 and 8888 must be opened to the network (e.g. via `iptables`). Bitnobi UI uses these ports. If you are running Bitnobi in a VM, you may need to also set up "Port Forwarding" for these two ports.
 
