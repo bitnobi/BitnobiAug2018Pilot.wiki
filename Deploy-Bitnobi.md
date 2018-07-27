@@ -24,11 +24,13 @@ The docker command `docker ps -a` will list what containers are present and `doc
 If you are getting permission errors trying to run docker on linux, please have a look at:
 https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
 
-Type the following commands will remove the bitnobi container and image:
+The following commands will remove the existing bitnobi container and image:
 ```
 docker rm bitnobi
 docker rmi bitnobi
 ```
+
+<TBD> obtain a copy of the Bitnobi docker image and load it on your server
 
 The following command will create a new container from the bitnobi docker image and run it:
 ```
