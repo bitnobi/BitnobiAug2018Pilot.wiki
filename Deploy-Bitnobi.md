@@ -76,7 +76,7 @@ fd816960b403        bitnobi             "/bin/bash"         4 minutes ago       
 e3c8952f0236        hello-world         "/hello"            18 hours ago        Exited (0) 18 hours ago                                                    infallible_wiles
 ```
 
-Now open a browser and navigate to `https://<server name>:8000`. This should open the Bitnobi main page.
+Now open a Chrome browser and navigate to `https://<server name>:8000`. This should open the Bitnobi main page.
 
 The first user to sign up to Bitnobi will become the `admin` user. Please sign up now and define a username and password for the admin user.
 
