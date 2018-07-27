@@ -30,7 +30,7 @@ docker rm bitnobi
 docker rmi bitnobi
 ```
 
-<TBD> obtain a copy of the Bitnobi docker image and load it on your server
+**TBD:** obtain a copy of the Bitnobi docker image and load it on your server
 
 The following command will create a new container from the bitnobi docker image and run it:
 ```
