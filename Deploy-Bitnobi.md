@@ -16,7 +16,7 @@
 * make sure no other server processes are using ports 8000 and 8888. If Jupyter Notebook is installed on your server, it will likely use port 8888. Please either halt it or reconfigure it to use some other port.
 
 # Deploy Bitnobi (default)
-By default, Bitnobi is bundled with self-signed certificates to support HTTPS. These will generate browser warnings the first time that a user connects to your Bitnobi site. If you have a CA signed certificate, please follow the alternate steps [here](#deploy-bitnobi-ca-signed-cert).
+By default, Bitnobi is bundled with self-signed certificates to support HTTPS. These will generate browser warnings the first time that a user connects to your Bitnobi site. If you have a CA signed certificate, please see [this section](#deploy-bitnobi-ca-signed-cert) for the extra steps.
 
 Log into the server and open a terminal window for the following steps. 
 
@@ -90,13 +90,37 @@ e3c8952f0236        hello-world         "/hello"            18 hours ago        
 ```
 
 ### 6. Open Bitnobi UI
-Now open a Chrome browser and navigate to `https://<server name>:8000`. This should open the Bitnobi main page.
+Now open a Chrome browser and navigate to `https://<server name>:8000`. This should open the Bitnobi main page. Please note that because you are using a self-signed certificate the browser will generate warnings the first time that you access the Bitnobi site.
 
 ### 7. Create Admin User
 The first user to sign up to Bitnobi will become the `admin` user. Please sign up now and define a username and password for the admin user.
 
 # Deploy Bitnobi (CA signed cert)
 
+If you have signed SSL certificates from a Certificate Authority that you wish to use with Bitnobi, you need take some extra steps during deployment. 
+
+After step 3 (Create Bitnobi Backup Directory) please create a directory and copy over the certificate into it and name the files `key.pem` and `cert.pem`. For example if you used the "letsencrypt" site to create certificates with the subdomain name "demo.bitnobi.com" the steps would be:
+```
+cd ~
+mkdir bitnobiSslCerts
+sudo cp /etc/letsencrypt/archive/demo.bitnobi.com/privkey1.pem bitnobiSslCerts/key.pem
+sudo cp /etc/letsencrypt/archive/demo.bitnobi.com/cert1.pem bitnobiSslCerts/cert.pem
+```
+
+For step 4 (Create and Run a Bitnobi Container) substitute the following command which includes a mount point for the certificates:
+```
+docker run -it \
+-p 8000:8000 -p 8888:8888 \
+--name bitnobi \
+--mount type=bind,source="$(pwd)"/bitnobiBackup,target=/home/Bitnobi-V1/backup \
+--mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
+--mount type=bind,source="$(pwd)"/bitnobiSslCerts,target=/home/Bitnobi-V1/DPprototype/config/sslcerts,readonly \
+bitnobi /bin/bash
+```
+This will over-ride the default self-signed certificate in the Bitnobi image with your signed CA certificate.
+All other steps are unchanged.
+
+When you connect to the Bitnobi main page with your browser, you should no longer see any browser warnings about unsafe HTTPS certificates.
 
 
 
