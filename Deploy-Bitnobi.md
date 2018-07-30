@@ -10,8 +10,7 @@
 * port 8000 and 8888 must be opened to the network (e.g. via `iptables`). Bitnobi UI uses these ports. If you are running Bitnobi in a VM, you may need to also set up "Port Forwarding" for these two ports.
 
 # Software Prerequisites
-* Ubuntu 18.04 preferred.
-* Windows 10 Pro or Enterprise. Docker will not run on Windows 10 Home, so in this case use Ubuntu running in a VirtualBox.
+* Ubuntu 18.04 preferred as a base Operating System.
 * Docker CE. Bitnobi is distributed as a docker image and so docker community edition must be installed on your target server. Docker installation instructions can be found at https://www.docker.com/get-docker .
 * make sure no other server processes are using ports 8000 and 8888. If Jupyter Notebook is installed on your server, it will likely use port 8888. Please either halt it or reconfigure it to use some other port.
 
