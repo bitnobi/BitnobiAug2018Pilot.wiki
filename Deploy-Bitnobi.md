@@ -1,7 +1,8 @@
 
 1. [Hardware Requirements](#hardware-requirements)
-1. [Software Prerequisites](#software-prerequisites)
-2. [Deploy Bitnobi](#deploy-bitnobi)
+2. [Software Prerequisites](#software-prerequisites)
+3. [Deploy Bitnobi (default)](#deploy-bitnobi-default)
+4. [Deploy Bitnobi (CA signed cert)](#deploy-bitnobi-ca-signed-cert)
 
 # Hardware Requirements
 * assumes light evaluation use by a few users.
@@ -14,7 +15,7 @@
 * Docker CE. Bitnobi is distributed as a docker image and so docker community edition must be installed on your target server. Docker installation instructions can be found at https://www.docker.com/get-docker .
 * make sure no other server processes are using ports 8000 and 8888. If Jupyter Notebook is installed on your server, it will likely use port 8888. Please either halt it or reconfigure it to use some other port.
 
-# Deploy Bitnobi
+# Deploy Bitnobi (default)
 Log into the server and open a terminal window for the following steps. 
 
 ### 1. Remove Old Bitnobi Deployment
@@ -91,6 +92,9 @@ Now open a Chrome browser and navigate to `https://<server name>:8000`. This sho
 
 ### 7. Create Admin User
 The first user to sign up to Bitnobi will become the `admin` user. Please sign up now and define a username and password for the admin user.
+
+# Deploy Bitnobi (CA signed cert)
+
 
 
 
