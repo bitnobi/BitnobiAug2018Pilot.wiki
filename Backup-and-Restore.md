@@ -16,11 +16,13 @@ Some limitation of the current implementation:
 5. detach from the container and leave it running using the `CTRL-p CTRL-q` key sequence.
 
 ### Restore
-1. halt and delete the previous Bitnobi container:
+1. halt and delete the previous Bitnobi container. The `stop` and `rmi` commands take a few seconds to complete:
 ```
+docker stop bitnobi
 docker rm bitnobi
 docker rmi bitnobi
 ```
 2. start up a new Bitnobi container
 3. run `restoreBitnobi.sh` specifying which backup sub-directory to use. For example `./restoreBitnobi.sh backup/backup-20180727_1218`
 4. run `startScript.sh`
+5. detach from the container and leave it running using the `CTRL-p CTRL-q` key sequence.
