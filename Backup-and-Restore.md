@@ -22,7 +22,15 @@ docker stop bitnobi
 docker rm bitnobi
 docker rmi bitnobi
 ```
-2. start up a new Bitnobi container
+2. start up a new Bitnobi container:
+```
+docker run -it \
+-p 8000:8000 -p 8888:8888 \
+--name bitnobi \
+--mount type=bind,source="$(pwd)"/bitnobiBackup,target=/home/Bitnobi-V1/backup \
+--mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
+bitnobi /bin/bash
+```
 3. run `restoreBitnobi.sh` specifying which backup sub-directory to use. For example `./restoreBitnobi.sh backup/backup-20180727_1218`
 4. run `startScript.sh`
 5. detach from the container and leave it running using the `CTRL-p CTRL-q` key sequence.
