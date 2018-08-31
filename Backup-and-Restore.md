@@ -11,7 +11,7 @@ Some limitation of the current implementation:
 
 ### Backup
 1. attach to the Bitnobi container and halt all Bitnobi processes as described in [[Stopping Bitnobi|Start and Stop Bitnobi]] but stay attached to the container and stay in directory /home/Bitnobi-V1.
-2. run `./backupBitnobi.sh`. This will create a new sub-directory under "/home/Bitnobi-V1/bitnobiBackup" and use the current date and time in the subdirectory name. For example running `./backupBitnobi.sh` on July 27 at 12:18 would generate a subdirectory "backup-20180727_1218".
+2. run `./bitnobiBackup.sh`. This will create a new sub-directory under "/home/Bitnobi-V1/backup" and use the current date and time in the subdirectory name. For example running `./bitnobiBackup.sh` on July 27 at 12:18 would generate a subdirectory "backup-20180727_1218".
 4. run `./startScript.sh`
 5. detach from the container and leave it running using the `CTRL-p CTRL-q` key sequence.
 
@@ -31,6 +31,6 @@ docker run -it \
 --mount type=bind,source=/etc/localtime,target=/etc/localtime,readonly \
 bitnobi /bin/bash
 ```
-3. run `./restoreBitnobi.sh` specifying which backup sub-directory to use. For example `./restoreBitnobi.sh backup/backup-20180727_1218`
+3. run `./bitnobiRestore.sh` specifying which backup sub-directory to use. For example `./bitnobiRestore.sh backup/backup-20180727_1218`
 4. run `./startScript.sh`
 5. detach from the container and leave it running using the `CTRL-p CTRL-q` key sequence.
