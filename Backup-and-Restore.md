@@ -16,11 +16,10 @@ Some limitation of the current implementation:
 5. detach from the container and leave it running using the `CTRL-p CTRL-q` key sequence.
 
 ### Restore
-1. halt and delete the previous Bitnobi container. The `stop` and `rmi` commands take a few seconds to complete:
+1. halt and delete the previous Bitnobi container. The `stop` and `rm` commands take a few seconds to complete:
 ```
 docker stop bitnobi
 docker rm bitnobi
-docker rmi bitnobi
 ```
 2. start up a new Bitnobi container:
 ```
