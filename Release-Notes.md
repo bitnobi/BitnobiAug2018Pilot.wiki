@@ -23,16 +23,16 @@ This distribution is not intended for extended enterprise use.
 
 ### Recent changes
 * bundling a copy of Jupyter Notebooks (Anaconda distribution) with this release. A user can upload a Bitnobi resultset as a csv file to Jupyter Notebooks and then is directed to a new browser tab to the Jupyter Notebooks UI.
-* new workflow block for custom data processing in Python
-* admin user functionality for user administration and customization
-* timestamped audit log of user signin/signout, policy modifications, workflow execution, datasource access
-* backup and restore of complete Bitnobi state
-
+* new workflow block for custom data processing in Python.
+* admin UI functionality for user administration and customization.
+* timestamped audit log of user signin/signout, policy modifications, workflow execution, datasource access.
+* backup and restore of complete Bitnobi state.
 
 ### Known limitations
 * the distribution installs everything into a single docker container. 
-* designed to have up to 20 users  with max of 5 users simultaneously signed in and actively using Bitnobi. 
+* designed to have up to 20 users with max of 5 users simultaneously signed in and actively using Bitnobi. 
 * has been load tested with 8 users simultaneously running workflows with 100K row data sources. 
 * workflows support a maximum data set size of about 1 million rows. 
 * has datasource drivers for MySQL relational database, CSV and JSON files.
 * Watson Analytics functionality requires the user to have a valid license for the Watson Analytics web site.
+* all Bitnobi users share a single Jupyter Notebooks instance.
