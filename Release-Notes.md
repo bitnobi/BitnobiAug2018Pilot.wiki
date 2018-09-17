@@ -18,16 +18,16 @@ This distribution is not intended for extended enterprise use.
 * basic data visualization and charting built in.
 * supports data sources from SQL databases (currently MySQL), CSV files and JSON files
 * interfaces to external packages such as Watson Analytics for data visualization, and Jupyter Notebooks for algorithm exploration.
-* maintains audit log of user actions and datasource accesses. Accessible by admin user only. Audit log can  be used as a datasource in a workflow for log analysis.
+* maintains audit log of user actions and datasource accesses. Audit log is accessible by admin user only. Audit log can  be used as a datasource in a workflow for log analysis.
 
 
 ### Recent changes
-* bundling of copy of Jupyter Notebooks with this release.
-* Bitnobi UI allows a user to upload a Bitnobi resultset as a csv file to Jupyter Notebooks and then opens a browser tab to the Jupyter Notebooks UI.
+* bundling a copy of Jupyter Notebooks (Anaconda distribution) with this release. A user can upload a Bitnobi resultset as a csv file to Jupyter Notebooks and then is directed to a new browser tab to the Jupyter Notebooks UI.
 * new workflow block for custom data processing in Python
 * admin user functionality for user administration and customization
 * timestamped audit log of user signin/signout, policy modifications, workflow execution, datasource access
 * backup and restore of complete Bitnobi state
+
 
 ### Known limitations
 * the distribution installs everything into a single docker container. 
@@ -35,4 +35,4 @@ This distribution is not intended for extended enterprise use.
 * has been load tested with 8 users simultaneously running workflows with 100K row data sources. 
 * workflows support a maximum data set size of about 1 million rows. 
 * has datasource drivers for MySQL relational database, CSV and JSON files.
-* Watson Analytics functionality requires user to have a valid license for the Watson Analytics web site.
+* Watson Analytics functionality requires the user to have a valid license for the Watson Analytics web site.
