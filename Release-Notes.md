@@ -1,13 +1,13 @@
-Release Notes
-Bitnobi August 2018 Pilot release
+# Release Notes
+### Bitnobi August 2018 Pilot release
 
 
 ### Overview:
 This distribution of Bitnobi software is intended for customer pilot deployments. The expectation is that the customer will use it for about a month for testing & evaluation and then will undeploy it.
 This distribution is not intended for extended enterprise use. 
 
-For deployment instructions, please see the wiki: https://github.com/bitnobi/BitnobiAug2018Pilot/wiki
-For customer support issues, please contact: hassan@bitnobi.com
+* For deployment instructions, please see the wiki: https://github.com/bitnobi/BitnobiAug2018Pilot/wiki
+* For customer support issues, please contact: hassan@bitnobi.com
 
 
 ### Key features
