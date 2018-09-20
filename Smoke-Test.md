@@ -8,11 +8,12 @@ This set of tests should be run after Bitnobi is deployed to new server to verif
 * Jupyter Notebook integration
 * Watson integration
 
-### 1. Direct browser to Bitnobi test server
+### 1. Direct browser to Bitnobi server
 * verify that https: is being used and http: is denied
 * no warnings about unsecure content.
 
 ### 2. create admin user, 
+* first user to signup becomes the administrator.
 * verify that admin functions enabled.
 * verify that dashboard is visible
 * signout and signin
