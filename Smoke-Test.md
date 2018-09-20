@@ -12,8 +12,8 @@ This set of tests should be run after Bitnobi is deployed to new server to verif
 * verify that https: is being used and http: is denied
 * no warnings about unsecure content.
 
-### 2. create admin user, 
-* first user to signup becomes the administrator.
+### 2. Signin as admin user, 
+* creating an admin user is part of deployment instructions. First user to signup becomes the administrator. 
 * verify that admin functions enabled.
 * verify that dashboard is visible
 * signout and signin
@@ -52,12 +52,13 @@ This set of tests should be run after Bitnobi is deployed to new server to verif
 * log out of Jupyter Notebooks and close the "Jupyter Notebook" tab in the browser.
 
 ### 7. Upload to Watson Analytics (requires a Watson account & credentials)
-* click on "Hello admin user" menu, select Register Watson
+* click on "Hello admin user" menu, select "Register Watson"
 * enter your Watson credentials
-* go to the Watson Analytics page
+* go to the "Watson Analytics" page
 * click "Create New", enter the name "watson test" and workflow name "audit log test".
 * press "Submit" and then "Upload"
 * this should open a new browser tab with the Watson Analytics login page.
 * enter your password and sign in.
+* should now see your data uploaded into Watson Analytics
 
 ### 8. signout as admin.
