@@ -1,5 +1,5 @@
 # Smoke test
-This set of tests should be run after Bitnobi is deployed to new server to verify that each Bitnobi service and component is working. This covers:
+This set of tests should be run after Bitnobi is deployed to a new server to verify that each Bitnobi service and component is working. This covers:
 * signin, signout, user authentication
 * visibility of dashboard
 * workflow server and execution of workflow
