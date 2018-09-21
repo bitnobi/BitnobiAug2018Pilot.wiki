@@ -1,4 +1,5 @@
 * [[Release Notes|Release Notes]]
+* [[License]]
 * Deploy and Admin
   * [[Deploy Bitnobi|Deploy Bitnobi]]
   * [[Smoke Test|Smoke Test]]
