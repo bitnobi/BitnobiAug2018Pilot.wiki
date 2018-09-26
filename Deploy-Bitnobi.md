@@ -34,7 +34,13 @@ docker rmi bitnobi
 ```
 
 ### 2. Obtain a Bitnobi Docker Image
-**TBD:** obtain a copy of the Bitnobi docker image and load it on your server
+login to the Bitnobi docker repository using your assigned userid/password and then pull the image to your server.
+```
+docker login demo.bitnobi.com:5043
+docker pull demo.bitnobi.com:5043/bitnobi-aug-2018-pilot
+docker tag demo.bitnobi.com:5043/bitnobi-aug-2018-pilot bitnobi
+```
+The Bitnobi image is > 5GB in size so the pull request can take a few minutes to complete.
 
 ### 3. Create Bitnobi Backup Directory
 Create a directory for holding Bitnobi backup files. For example:
