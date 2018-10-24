@@ -109,8 +109,8 @@ After step 3 (Create Bitnobi Backup Directory) please create a directory and cop
 ```
 cd ~
 mkdir bitnobiSslCerts
-sudo cp /etc/letsencrypt/archive/demo.bitnobi.com/privkey1.pem bitnobiSslCerts/key.pem
-sudo cp /etc/letsencrypt/archive/demo.bitnobi.com/cert1.pem bitnobiSslCerts/cert.pem
+sudo cp /etc/letsencrypt/live/demo.bitnobi.com/privkey1.pem bitnobiSslCerts/key.pem
+sudo cp /etc/letsencrypt/live/demo.bitnobi.com/fullchain.pem bitnobiSslCerts/cert.pem
 ```
 
 For step 4 (Create and Run a Bitnobi Container) substitute the following command which includes a mount point for the certificates:
