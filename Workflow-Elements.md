@@ -4,31 +4,77 @@ When you drag a workflow element onto the canvas and then click on it, the prope
 Below is a description of each of the element types.
 *** 
 ### Datasources
-**Audit Log**
-* only accessible to an admin user. 
-* records timestamped events and the user requesting it for 
-  * user signin/signup/signout or modification, 
-  * policy, report and workflow creation, modification deletion
-  * workflow start, end, 
-  * datasource access
 
-**Datasource**
-* takes the result of a workflow execution as input to another workflow
-* the properties pane displays a drop-down list of workflow names with result sets available to you. Only those results where the a policy matches your user attributes will appear in this list.
+<table>
+  <tbody>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+   <tr>
+      <td><b>Audit Log</b></td>
+      <td>
+        <ul>
+          <li>only accessible to an admin user.</li>
+          <li>records timestamped events and the user requesting it for</li>
+          <ul>
+            <li>user signin/signup/signout or modification,</li>
+            <li>policy, report and workflow creation, modification deletion</li>
+            <li>workflow start, end,</li>
+            <li>datasource access</li>
+          </ul>
+        </ul>
+      </td>
+   </tr>
+   <tr>
+      <td><b>Datasource</b></td>
+      <td>
+        <ul>
+          <li>takes the result of a workflow execution as input to another workflow</li>
+          <li>
+the properties pane displays a drop-down list of workflow names with result sets available to you. 
+Only those results where the a policy matches your user attributes will appear in this list.
+          </li>
+        </ul>
+      </td>
+   </tr>
+   <tr>
+      <td><b>Importer</b></td>
+      <td>
+        <ul>
+          <li>allows uploading an external data file to Bitnobi to use a a datasource.</li>
+          <li>supports comma separated values (.csv) files and JSON (.json) format files.</li>
+        </ul>
+      </td>
+   </tr>
+   <tr>
+      <td><b>Jupyter</b></td>
+      <td>
+        <ul>
+          <li>if you use the bundled Jupyter Notebooks application to push data to Bitnobi, the available data sets will appear in a drop down listbox in the properties pane.</li>
+        </ul>
+      </td>
+   </tr>
+   <tr>
+      <td><b>SQL</b></td>
+      <td>
+        <ul>
+          <li>allows connecting to and querying an external MySQL database to use as a datasource</li>
+        </ul>
+      </td>
+   </tr>
+   <tr>
+      <td><b>Workflow</b></td>
+      <td>
+        <ul>
+          <li>executes the named workflow and uses its result set as a datasource.</li>
+          <li>the properties pane displays a drop-down list of workflow names with result sets available to you. Only those results where the a policy matches your user attributes will appear in this list.</li>
+        </ul>
+      </td>
+   </tr>
+  </tbody>
+</table>
 
-**Importer**
-* allows uploading an external data file to Bitnobi to use a a datasource.
-* supports comma separated values (.csv) files and JSON (.json) format files.
-
-**Jupyter**
-* if you use the bundled Jupyter Notebooks application to push data to Bitnobi, the available data sets will appear in a drop down listbox in the properties pane.
-
-**SQL**
-* allows connecting to and querying an external MySQL database to use as a datasource
-
-**Workflow**
-* executes the named workflow and uses its result set as a datasource.
-* the properties pane displays a drop-down list of workflow names with result sets available to you. Only those results where the a policy matches your user attributes will appear in this list.
 
 *** 
 ### Operations
