@@ -98,6 +98,8 @@ Only those results where the a policy matches your user attributes will appear i
 **Python**
 
 **Select**
+* allows filtering out which columns will be passed along.
+* allows restricting which rows are passed along by creating "where" clauses that match conditions on specific fields.
 
 *** 
 ### Result
