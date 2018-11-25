@@ -17,12 +17,18 @@ Below is a description of each of the element types.
 * the properties pane displays a drop-down list of workflow names with result sets available to you. Only those results where the a policy matches your user attributes will appear in this list.
 
 **Importer**
+* allows uploading an external data file to Bitnobi to use a a datasource.
+* supports comma separated values (.csv) files and JSON (.json) format files.
 
 **Jupyter**
+* if you use the bundled Jupyter Notebooks application to push data to Bitnobi, the available data sets will appear in a drop down listbox in the properties pane.
 
 **SQL**
+* allows connecting to and querying an external MySQL database to use as a datasource
 
 **Workflow**
+* executes the named workflow and uses its result set as a datasource.
+* the properties pane displays a drop-down list of workflow names with result sets available to you. Only those results where the a policy matches your user attributes will appear in this list.
 
 *** 
 ### Operations
