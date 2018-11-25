@@ -79,8 +79,15 @@ Only those results where the a policy matches your user attributes will appear i
 *** 
 ### Operations
 **Alter**
+* allows changing the names of columns, and disabling specific columns
 
 **Custom Query**
+* allows writing some Javascript to modify the row contents or creating new rows. It is executed on a per-row basis.
+* here is an example of code that creates a new column "Full Name" from existing column values "first" and "last":
+```
+    row['Full Name'] = row['first'] + ' '+ row['last'];
+    return row;
+```
 
 **Group**
 
