@@ -80,6 +80,7 @@ Only those results where the a policy matches your user attributes will appear i
 ### Operations
 **Alter**
 * allows changing the names of columns, and disabling specific columns
+* allows changing column datatypes. Some of the datasources may import numeric columns as a "string" datatype which can cause unexpected behaviour in a Select Where clause. 
 
 **Custom Query**
 * allows writing some Javascript to modify the row contents or creating new rows. It is executed on a per-row basis.
@@ -99,7 +100,7 @@ Only those results where the a policy matches your user attributes will appear i
 
 **Select**
 * allows filtering out which columns will be passed along.
-* allows restricting which rows are passed along by creating "where" clauses that match conditions on specific fields.
+* allows restricting which rows are passed along by creating "where" clauses that match conditions on specific fields. Note that for numeric columns, it may be necessary to use the "Alter" block to cast the datatype as "Integer" or "Float" to get proper numeric comparisons (e.g. selecting rows where id < 50). 
 
 *** 
 ### Result
