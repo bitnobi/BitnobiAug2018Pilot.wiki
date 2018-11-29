@@ -12,7 +12,7 @@ Below is a summary of the element types:
 | | Jupyter | uses output of a Jupyter Notebooks session as a datasource. |
 | | SQL| allows specifying an external SQL database and query to provide a datasource|
 | | Workflow |runs the specified workflow and uses its result set |
-| **Operations **| elements in a workflow that modify data | |
+| **Operations**| elements in a workflow that modify data | |
 | |Alter| allows disabling fields, renaming fields and changing field datatype| |
 | |Custom Query| allows user to create a Javascript function to modify the row contents or create new rows. |
 | |Group| |
@@ -20,7 +20,7 @@ Below is a summary of the element types:
 | |MapReduce| |
 | |Python| allows user to create a Python function to modify the row contents or create new rows. |
 | |Select| allows filtering out columns and/or filtering rows based on matching conditions (where clause)|
-|**Result **|| |
+|**Result**|| |
 | |Result|persists the result of the workflow and allows setting policies to control sharing. |
 
 Below is a description of each of the element types.
