@@ -10,11 +10,11 @@ Below is a summary of the element types. Clicking on the element name will jump 
 | |[Datasource](#datasource) |uses result set from the last run of the specified workflow. |
 | |[Importer](#importer) | allows user to upload a .csv or .json file to use as a datasource |
 | |[Jupyter](#jupyter) | uses output of a Jupyter Notebooks session as a datasource. |
-| |[SQL](#sql)| allows specifying an external SQL database and query to provide a datasource|
+| |[SQL](#sql)| allows specifying an external SQL database and query to use as a datasource|
 | |[Workflow](#workflow) |runs the specified workflow and uses its result set |
 | **Operations**|  | elements in a workflow that modify data|
 | |[Alter](#alter)| allows disabling fields, renaming fields and changing field datatype| |
-| |[Custom Query](#custom-query)| allows user to create a Javascript function to modify the row contents or create new rows. |
+| |[Custom Query](#custom-query)| allows user to create a Javascript function to modify the row contents or create new columns. |
 | |[Group](#group)| |
 | |[Join](#join)| combines two data flows based on the common columns in the two flows (like a SQL inner join)|
 | |[MapReduce](#mapreduce)| |
@@ -36,7 +36,7 @@ Below is a description of each of the element types.
   * datasource access
 
 <a id="datasource"></a>**Datasource**
-* takes the result of a workflow execution as input to another workflow
+* takes the result of a workflow execution as input to the current workflow
 * the properties pane displays a drop-down list of workflow names with result sets available to you. 
 Only those results where the a policy matches your user attributes will appear in this list.
 
@@ -52,17 +52,18 @@ Only those results where the a policy matches your user attributes will appear i
 
 <a id="workflow"></a>**Workflow**
 * executes the named workflow and uses its result set as a datasource.
+* can define a "chain" of workflows where the output of one is used an an input to another. This chain will be executed sequentially.
 * the properties pane displays a drop-down list of workflow names with result sets available to you. Only those results where the a policy matches your user attributes will appear in this list.
 
 
 *** 
 ### Operations
 <a id="alter"></a>**Alter**
-* allows changing the names of columns, and disabling specific columns
+* allows changing the names of columns and/or disabling specific columns in the data flow
 * allows changing column datatypes. Some of the datasources may import numeric columns as a "string" datatype which can cause unexpected behaviour in a Select Where clause. 
 
 <a id="custom-query"></a>**Custom Query**
-* allows writing some Javascript to modify the row contents or creating new rows. It is executed on a per-row basis.
+* allows writing a Javascript function to modify the row contents or creating new columns. This function is executed on a per-row basis.
 * here is an example of code that creates a new column "Full Name" from existing column values "first" and "last":
 ```
     row['Full Name'] = row['first'] + ' '+ row['last'];
@@ -78,8 +79,8 @@ Only those results where the a policy matches your user attributes will appear i
 <a id="python"></a>**Python**
 
 <a id="select"></a>**Select**
-* allows filtering out which columns will be passed along.
-* allows restricting which rows are passed along by creating "where" clauses that match conditions on specific fields. Note that for numeric columns, it may be necessary to use the "Alter" block to cast the datatype as "Integer" or "Float" to get proper numeric comparisons (e.g. selecting rows where id < 50). 
+* allows filtering out columns in the data stream.
+* allows restricting which rows are passed along by creating "where" clauses that match conditions on specific columns. Note that for numeric columns, it may be necessary to use the "Alter" block to cast the datatype as "Integer" or "Float" to get proper numeric comparisons (e.g. selecting rows where id < 50). For string datatype the comparison is in dictionary (lexicographic) order. String comparisons can also use the "like" operation which matches substrings.
 
 *** 
 ### Result
