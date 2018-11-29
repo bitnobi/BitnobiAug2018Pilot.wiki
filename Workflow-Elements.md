@@ -70,6 +70,7 @@ Only those results where the a policy matches your user attributes will appear i
     row['Full Name'] = row['first'] + ' '+ row['last'];
     return row;
 ```
+* Javascript has fairly powerful [string manipulation functions](https://www.digitalocean.com/community/tutorials/how-to-index-split-and-manipulate-strings-in-javascript) as well as [math operators](https://www.digitalocean.com/community/tutorials/how-to-do-math-in-javascript-with-operators).
 
 <a id="group"></a>**Group**
 
@@ -87,7 +88,7 @@ Then the join operation choosing "status-id" as the common column will produce a
 <a id="mapreduce"></a>**MapReduce**
 
 <a id="python"></a>**Python**
-* allows writing a Python function to modify the data flow. 
+* allows writing a Python function to modify the data flow. The NumPy library (math functions for large, multi-dimensional arrays and matrices), the SciPy library (optimization, linear algebra, integration, interpolation, special functions, FFT, signal and image processing) as well as TensorFlow library (for building Deep Learning models) are all supported in Bitnobi.
 * in the properties of this element, there is an 'edit' button that pops up a Python editor
 * pressing the "Sample Template" > "Add" button will insert a sample program:
 ```
