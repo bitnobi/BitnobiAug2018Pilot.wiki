@@ -6,7 +6,7 @@ Below is a summary of the element types:
 |Category|Element Name|Description|
 |--------|------------|----|
 |**Datasources**| | provides ways of getting data|
-| |Audit Log| records timestamped Bitnobi events |
+| |[Audit Log](#audit-log)| records timestamped Bitnobi events |
 | |Datasource |uses result set from the last run of the specified workflow. |
 | |Importer | allows user to upload a .csv or .json file to use as a datasource |
 | | Jupyter | uses output of a Jupyter Notebooks session as a datasource. |
@@ -27,7 +27,7 @@ Below is a description of each of the element types.
 *** 
 ### Datasources
 
-**Audit Log**
+<a id="audit-log"></a>**Audit Log**
 * only accessible to an admin user
 * records timestamped events and the user requesting it for:
   * user signin/signup/signout or modification,
