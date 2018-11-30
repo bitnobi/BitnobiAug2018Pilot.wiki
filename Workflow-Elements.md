@@ -26,9 +26,9 @@ Below is a summary of the element types. Clicking on the element name will jump 
 
 Below is a description of each of the element types.
 *** 
-### Datasources
+# Datasources
 
-<a id="audit-log"></a>**Audit Log**
+## Audit Log <a id="audit-log"></a>
 * only accessible to an admin user
 * records timestamped events and the user requesting it for:
   * user signin/signup/signout or modification,
