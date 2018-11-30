@@ -18,7 +18,7 @@ Below is a summary of the element types. Clicking on the element name will jump 
 | |[Custom Query](#custom-query)| allows user to create a Javascript function to modify the row contents or create new columns. |
 | |[Group](#group)| |
 | |[Join](#join)| combines two data flows based on the common columns in the two flows (like a SQL inner join)|
-| |[MapReduce](#mapreduce)| |
+| |[MapReduce](#mapreduce)| a data processing paradigm for condensing large volumes of data into useful aggregated results. |
 | |[Python](#python)| allows user to create a Python function to modify the row contents or create new rows. |
 | |[Select](#select)| allows filtering out columns and/or filtering rows based on matching conditions (where clause)|
 |**Result**|| |
@@ -88,6 +88,15 @@ status-id,status-text
 Then the join operation choosing "status-id" as the common column will produce an output like input 1 but with an extra column "status-text" containing "inactive" wherever "status-id" is 0 and "active" wherever "status-id" is 1.
 
 ## MapReduce
+* a data processing paradigm for condensing large volumes of data into useful aggregated results. 
+* in the properties of this element, there is an 'edit' button that pops up the MapReduce editor. There are two main editing panes - for the Map function and for the Reduce function. Both execute Javascript code.
+* the Map function is invoked once per row typically ends by emitting a (key, value) pair using the syntax:
+```
+emit(this.data['columnName'], value);
+```
+where `columnName` is the name of a column in the dataset and `value` is some calculated value.
+* The Reduce functions are executed after all the Map operations are complete. It is invoked once per key and is passed the variables `key` and `values`. The `values` contains an array of values that were emitted for one particular key. The return value is 
+
 
 ## Python
 * allows writing a Python function to modify the data flow. The NumPy library (math functions for large, multi-dimensional arrays and matrices), the SciPy library (optimization, linear algebra, integration, interpolation, special functions, FFT, signal and image processing) as well as TensorFlow library (for building Deep Learning models) are all supported in Bitnobi.
