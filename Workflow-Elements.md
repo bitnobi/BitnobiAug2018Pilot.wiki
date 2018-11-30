@@ -65,6 +65,7 @@ Only those results where the a policy matches your user attributes will appear i
 
 ## Custom Query
 * allows writing a Javascript function to modify the row contents or creating new columns. This function is executed on a per-row basis.
+* in the properties of this element, there is an 'edit' button that pops up a Javascript editor
 * here is an example of code that creates a new column "Full Name" from existing column values "first" and "last":
 ```
     row['Full Name'] = row['first'] + ' '+ row['last'];
