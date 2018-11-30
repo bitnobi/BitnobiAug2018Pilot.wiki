@@ -55,7 +55,7 @@ Only those results where the a policy matches your user attributes will appear i
 * executes the named workflow and uses its result set as a datasource.
 * can define a "chain" of workflows where the output of one is used an an input to another. This chain will be executed sequentially.
 * the properties pane displays a drop-down list of workflow names with result sets available to you. Only those results where the a policy matches your user attributes will appear in this list.
-
+* while editing workflow, "Apply" for this element will not execute the underlying workflow but rather depends on previous workflow run to provide preview data and schema. 
 
 *** 
 ### Operations
