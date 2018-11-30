@@ -95,8 +95,16 @@ Then the join operation choosing "status-id" as the common column will produce a
 emit(this.data['columnName'], value);
 ```
 where `columnName` is the name of a column in the dataset and `value` is some calculated value.
-* The Reduce functions are executed after all the Map operations are complete. It is invoked once per key and is passed the variables `key` and `values`. The `values` contains an array of values that were emitted for one particular key. The return value is 
-
+* The Reduce functions are executed after all the Map operations are complete. The Reduce function is invoked once per key and is passed the variables `key` and `values`. The `values` contains an array of values that were emitted for one particular key. An aggregation function is typically done on the values and then returned.
+* The MapReduce operation returns a data set containing 2 columns - an "id" column that contains the key values and a "value" column that is the result of the Reduce operation on the value. For example if we have an input dataset that has a "first name" column and use the Map function:
+```
+    emit(this.data['first name'], 1);
+```
+followed by a Reduce function like:
+```
+    return Array.sum(values);
+```
+This will result in a data set with the "id" column listing a first name and the "value" column containing the number of times that first name was in the input dataset.
 
 ## Python
 * allows writing a Python function to modify the data flow. The NumPy library (math functions for large, multi-dimensional arrays and matrices), the SciPy library (optimization, linear algebra, integration, interpolation, special functions, FFT, signal and image processing) as well as TensorFlow library (for building Deep Learning models) are all supported in Bitnobi.
