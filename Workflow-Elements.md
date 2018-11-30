@@ -71,6 +71,7 @@ Only those results where the a policy matches your user attributes will appear i
     return row;
 ```
 * Javascript has fairly powerful [string manipulation functions](https://www.digitalocean.com/community/tutorials/how-to-index-split-and-manipulate-strings-in-javascript) as well as [math operators](https://www.digitalocean.com/community/tutorials/how-to-do-math-in-javascript-with-operators).
+* if a column contains free-form text, string matching can be used to count the occurrence of keywords and generate sentiment-analysis type data.
 
 ## Group
 
